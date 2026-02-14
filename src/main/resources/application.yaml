@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: orderService
+  datasource:
+    url: jdbc:postgresql://localhost:9000/microservicesOrder
+    username: postgres
+    password: Ajay@2002
+    driver-class-name: org.postgresql.Driver
+
+  sql:
+    init:
+      mode: always
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop   # use validate/create-drop as needed
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+server:
+  port: 8082
+  servlet:
+    context-path: /api/v1
