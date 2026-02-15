@@ -1,6 +1,6 @@
 spring:
   application:
-    name: orderService
+    name: order-service
   datasource:
     url: jdbc:postgresql://localhost:9000/microservicesOrder
     username: postgres
@@ -22,11 +22,14 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
 eureka:
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
 
 server:
   port: 8082
-  servlet:
-    context-path: /api/v1
+#  servlet:
+#    context-path: /api/v1
