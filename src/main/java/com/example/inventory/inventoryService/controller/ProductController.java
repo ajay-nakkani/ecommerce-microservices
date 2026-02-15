@@ -1,6 +1,7 @@
 package com.example.inventory.inventoryService.controller;
 
 
+import com.example.inventory.inventoryService.clients.OrdersFeignClient;
 import com.example.inventory.inventoryService.dto.ProductDto;
 import com.example.inventory.inventoryService.entity.Product;
 import com.example.inventory.inventoryService.service.ProductService;
@@ -20,15 +21,18 @@ import java.util.List;
 public class ProductController {
 
     private final ProductService productService;
-    private final DiscoveryClient discoveryClient;
-    private final RestClient restClient;
+//    private final DiscoveryClient discoveryClient;
+//    private final RestClient restClient;
+    private final OrdersFeignClient ordersFeignClient;
 
-    @GetMapping("hello-orders")
+    @GetMapping("helloOrders")
     public String helloOrder()
     {
-        ServiceInstance orderService = discoveryClient.getInstances("orderService").getFirst();
+//        ServiceInstance orderService = discoveryClient.getInstances("order-service").getFirst();
+//
+//       return restClient.get().uri(orderService.getUri()+"/core/helloOrders").retrieve().body(String.class);
 
-       return restClient.get().uri(orderService.getUri()+"/api/v1/core/helloOrders").retrieve().body(String.class);
+        return ordersFeignClient.helloOrders();
 
     }
 
