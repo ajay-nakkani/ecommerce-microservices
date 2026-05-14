@@ -2,7 +2,7 @@ spring:
   application:
     name: order-service
   datasource:
-    url: jdbc:postgresql://localhost:9000/microservicesOrder
+    url: jdbc:postgresql://ORDERS-DB:5432/ordersDB
     username: postgres
     password: Ajay@2002
     driver-class-name: org.postgresql.Driver
@@ -27,7 +27,7 @@ eureka:
     hostname: localhost
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka
+      defaultZone: http://discovery-service:8761/eureka
 
 server:
   port: 8082
