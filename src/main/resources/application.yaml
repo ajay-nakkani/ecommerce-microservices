@@ -2,35 +2,5 @@ spring:
   application:
     name: inventory-service
 
-  sql:
-    init:
-      mode: always
-
-  datasource:
-    url: jdbc:postgresql://INVENTORY-DB:5432/inventoryDB
-    username: postgres
-    password: Ajay@2002
-    driver-class-name: org.postgresql.Driver
-
-  jpa:
-    hibernate:
-      ddl-auto: create-drop   # use validate/create-drop as needed
-    show-sql: true
-    defer-datasource-initialization: true
-    properties:
-      hibernate:
-        format_sql: true
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-
-server:
-  port: 9999
-#  servlet:
-#    context-path: /api/v1
-
-eureka:
-  instance:
-    prefer-ip-address: true
-    hostname: localhost
-  client:
-    service-url:
-      defaultZone: http://discovery-service:8761/eureka
+  config:
+    import: configserver:http://config-server:8888
