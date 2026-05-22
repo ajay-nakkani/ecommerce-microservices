@@ -3,24 +3,5 @@ spring:
     name: apigateway
 
 
-#api gateway config
-  cloud:
-    gateway:
-      routes:
-        - id: order-service
-          uri: lb://ORDER-SERVICE
-          predicates:
-            - Path=/api/v1/core/**
-          filters:
-            - StripPrefix=3
-        - id: inventory-service
-          uri: lb://INVENTORY-SERVICE
-          predicates:
-            - Path=/api/v1/products/**
-          filters:
-            - StripPrefix=2
-
-eureka:
-  client:
-    service-url:
-      defaultZone: http://discovery-service:8761/eureka
+  config:
+    import: configserver:http://config-server:8888
